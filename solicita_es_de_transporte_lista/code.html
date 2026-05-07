@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driver Dashboard - Transport Requests</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#461f00",
+                        "background": "#131315",
+                        "error": "#ffb4ab",
+                        "primary": "#adc6ff",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary": "#2f3131",
+                        "on-secondary-container": "#b4b5b5",
+                        "surface-variant": "#353437",
+                        "outline-variant": "#424754",
+                        "primary-fixed": "#d8e2ff",
+                        "tertiary": "#ffb786",
+                        "on-error": "#690005",
+                        "primary-container": "#4d8eff",
+                        "surface": "#131315",
+                        "inverse-on-surface": "#313032",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface-container": "#201f22",
+                        "on-tertiary-fixed": "#311400",
+                        "on-primary-fixed": "#001a42",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container-high": "#2a2a2c",
+                        "inverse-primary": "#005ac2",
+                        "surface-dim": "#131315",
+                        "surface-bright": "#39393b",
+                        "surface-container-low": "#1c1b1d",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-secondary-fixed-variant": "#454747",
+                        "tertiary-fixed": "#ffdcc6",
+                        "tertiary-container": "#df7412",
+                        "on-primary": "#002e6a",
+                        "secondary": "#c6c6c7",
+                        "on-background": "#e5e1e4",
+                        "inverse-surface": "#e5e1e4",
+                        "outline": "#8c909f",
+                        "on-tertiary": "#502400",
+                        "on-primary-container": "#00285d",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-surface": "#e5e1e4",
+                        "surface-tint": "#adc6ff",
+                        "surface-container-highest": "#353437",
+                        "secondary-fixed": "#e2e2e2",
+                        "secondary-container": "#454747"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "gutter": "20px",
+                        "md": "16px",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "mono-data": ["ui-monospace"],
+                        "h1": ["Inter"],
+                        "display": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "mono-data": ["13px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "h1": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "h2": ["20px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg antialiased overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface text-primary dark:text-primary font-body-sm text-body-sm fixed left-0 top-0 h-screen w-[240px] border-r border-outline-variant dark:border-outline-variant hidden md:flex flex-col h-full justify-between py-xl px-0 z-50">
+<div>
+<div class="px-lg pb-xl flex flex-col gap-xs">
+<span class="font-h2 text-h2 text-on-surface tracking-tight">Logistics Pro</span>
+<span class="text-on-surface-variant font-body-sm">Enterprise Portal</span>
+</div>
+<ul class="flex flex-col gap-xs">
+<li>
+<a class="flex items-center gap-md px-lg py-md hover:bg-secondary-container dark:hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98] transition-transform text-on-surface-variant font-body-sm" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span> Painel</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md hover:bg-secondary-container dark:hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98] transition-transform text-on-surface-variant font-body-sm" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="support_agent">support_agent</span> Central de Ajuda</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md hover:bg-secondary-container dark:hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98] transition-transform text-primary font-bold border-l-2 border-primary bg-secondary-container/10" href="#"><span class="material-symbols-outlined text-[20px] fill" data-icon="local_shipping" data-weight="fill">local_shipping</span> Transporte</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md hover:bg-secondary-container dark:hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98] transition-transform text-on-surface-variant font-body-sm" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="monitoring">monitoring</span> Monitoramento de Frota</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-md hover:bg-secondary-container dark:hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98] transition-transform text-on-surface-variant font-body-sm" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="confirmation_number">confirmation_number</span> Meus Chamados</a>
+</li>
+</ul>
+</div>
+<div>
+<ul>
+<li>
+<a class="flex items-center gap-md px-lg py-md hover:bg-secondary-container dark:hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98] transition-transform text-on-surface-variant font-body-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_circle">account_circle</span>
+                        k.silva
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-h-screen ml-0 md:ml-[240px] w-full md:w-[calc(100%-240px)]">
+<!-- TopAppBar -->
+<header class="bg-surface-container-low dark:bg-surface-container-low text-primary dark:text-primary font-h2 text-h2 fixed full-width top-0 border-b border-outline-variant dark:border-outline-variant flex justify-between items-center px-lg py-md z-40 w-full md:w-[calc(100%-240px)] h-[72px]">
+<div class="flex items-center gap-md">
+<span class="font-h1 text-h1 text-on-surface">Gestão de Operações</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="bg-surface-container border border-outline-variant rounded pl-xl pr-sm py-xs text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary w-64 h-8 transition-colors" placeholder="Pesquisar..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-xs text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer rounded hover:bg-secondary-container/20">
+<span class="material-symbols-outlined text-[24px]" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer rounded hover:bg-secondary-container/20">
+<span class="material-symbols-outlined text-[24px]" data-icon="settings">settings</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer rounded hover:bg-secondary-container/20">
+<span class="material-symbols-outlined text-[24px]" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden ml-sm">
+<img alt="k.silva profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFunnMXmdnXvddtTilF-0ulh3GZJOp5CRT8oXsTBlOWBPY0eucnNogeF_FeGfDyjGNUjkzmI70HN1GfuApf5feT8rszMweyEJFYWP_DDgzmQ13XwB6rP3uXW5NoMC0j1Gyf-UWRsyDRN2VxxRD5fYPnuIyNWwfNdKV5wqc4PEUi-7AAEIveTKcAjwmPMfA0a3arLfIA7_SZPaWGFKkQ21NCr0iYngfC_mK19Y-rxf-z0pin4NyB1l5ByuYXnpmcLqU1mN7qqYHycop"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto p-gutter pt-[calc(72px+20px)] bg-background">
+<div class="max-w-[1600px] mx-auto flex flex-col gap-gutter">
+<!-- Hero Banner Image -->
+<div class="w-full p-lg rounded-xl border border-outline-variant bg-surface-container-high">
+<h2 class="font-display text-display text-on-surface">Solicitações de Transporte Recebidas</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Gerencie e aceite ordens de despacho pendentes.</p>
+</div>
+<!-- Filters & Actions -->
+<div class="flex flex-wrap items-center justify-between gap-md bg-surface-container p-md rounded-lg border border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="flex items-center bg-surface border border-outline-variant rounded overflow-hidden">
+<button class="px-md py-xs font-label-md text-label-md bg-secondary-container/20 text-on-surface border-r border-outline-variant hover:bg-secondary-container/40 transition-colors">Todas as Solicitações</button>
+<button class="px-md py-xs font-label-md text-label-md text-on-surface-variant hover:bg-secondary-container/10 transition-colors border-r border-outline-variant">Pendentes</button>
+<button class="px-md py-xs font-label-md text-label-md text-on-surface-variant hover:bg-secondary-container/10 transition-colors">Urgentes</button>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-sm px-md py-xs bg-surface border border-outline-variant text-on-surface rounded font-label-md text-label-md hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">filter_list</span> Filtrar</button>
+<button class="flex items-center gap-sm px-md py-xs bg-primary text-on-primary rounded font-label-md text-label-md hover:bg-primary-container transition-colors"><span class="material-symbols-outlined text-[18px]">refresh</span> Atualizar</button>
+</div>
+</div>
+<!-- Requests Table -->
+<div class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-high">
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">ID Solicit. / Hora</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Origem</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Destino</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Solicitante</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-variant transition-colors group">
+<td class="p-md">
+<div class="flex flex-col">
+<span class="font-mono-data text-mono-data text-primary">REQ-8942A</span>
+<span class="text-on-surface-variant text-xs mt-1">Hoje, 14:30</span>
+</div>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-outline text-[18px]">warehouse</span>
+                                            Hub Central, Zone A
+                                        </div>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-outline text-[18px]">location_on</span>
+                                            Port Terminal 4
+                                        </div>
+</td>
+<td class="p-md text-on-surface">
+                                        TechLogistics Corp.
+                                    </td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-tertiary-container/20 text-tertiary border border-tertiary-container/30 font-label-md text-[10px]">URGENTE</span>
+</td>
+<td class="p-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<button class="px-sm py-xs text-on-surface-variant border border-outline-variant rounded hover:bg-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md">Detalhes</button>
+<button class="px-sm py-xs bg-primary text-on-primary rounded hover:bg-primary-container transition-colors font-label-md text-label-md">Atender</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-variant transition-colors group">
+<td class="p-md">
+<div class="flex flex-col">
+<span class="font-mono-data text-mono-data text-primary">REQ-8943B</span>
+<span class="text-on-surface-variant text-xs mt-1">Hoje, 16:00</span>
+</div>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-outline text-[18px]">warehouse</span>
+                                            North Facility
+                                        </div>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-outline text-[18px]">location_on</span>
+                                            Downtown Retail Center
+                                        </div>
+</td>
+<td class="p-md text-on-surface">
+                                        MegaStore Inc.
+                                    </td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-outline-variant/30 text-on-surface-variant border border-outline-variant/50 font-label-md text-[10px]">PENDENTE</span>
+</td>
+<td class="p-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<button class="px-sm py-xs text-on-surface-variant border border-outline-variant rounded hover:bg-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md">Detalhes</button>
+<button class="px-sm py-xs bg-primary text-on-primary rounded hover:bg-primary-container transition-colors font-label-md text-label-md">Atender</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-variant transition-colors group">
+<td class="p-md">
+<div class="flex flex-col">
+<span class="font-mono-data text-mono-data text-primary">REQ-8944C</span>
+<span class="text-on-surface-variant text-xs mt-1">Amanhã, 08:00</span>
+</div>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-outline text-[18px]">factory</span>
+                                            Manufacturing Plant 2
+                                        </div>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-outline text-[18px]">location_on</span>
+                                            Hub Central, Zone B
+                                        </div>
+</td>
+<td class="p-md text-on-surface">
+                                        Global Auto Parts
+                                    </td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-outline-variant/30 text-on-surface-variant border border-outline-variant/50 font-label-md text-[10px]">PENDENTE</span>
+</td>
+<td class="p-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<button class="px-sm py-xs text-on-surface-variant border border-outline-variant rounded hover:bg-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md">Detalhes</button>
+<button class="px-sm py-xs bg-primary text-on-primary rounded hover:bg-primary-container transition-colors font-label-md text-label-md">Atender</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

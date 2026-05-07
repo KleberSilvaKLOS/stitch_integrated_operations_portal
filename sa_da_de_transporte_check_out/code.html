@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Start Transport Service</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#461f00",
+                        "background": "#131315",
+                        "error": "#ffb4ab",
+                        "primary": "#adc6ff",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary": "#2f3131",
+                        "on-secondary-container": "#b4b5b5",
+                        "surface-variant": "#353437",
+                        "outline-variant": "#424754",
+                        "primary-fixed": "#d8e2ff",
+                        "tertiary": "#ffb786",
+                        "on-error": "#690005",
+                        "primary-container": "#4d8eff",
+                        "surface": "#131315",
+                        "inverse-on-surface": "#313032",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface-container": "#201f22",
+                        "on-tertiary-fixed": "#311400",
+                        "on-primary-fixed": "#001a42",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container-high": "#2a2a2c",
+                        "inverse-primary": "#005ac2",
+                        "surface-dim": "#131315",
+                        "surface-bright": "#39393b",
+                        "surface-container-low": "#1c1b1d",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-secondary-fixed-variant": "#454747",
+                        "tertiary-fixed": "#ffdcc6",
+                        "tertiary-container": "#df7412",
+                        "on-primary": "#002e6a",
+                        "secondary": "#c6c6c7",
+                        "on-background": "#e5e1e4",
+                        "inverse-surface": "#e5e1e4",
+                        "outline": "#8c909f",
+                        "on-tertiary": "#502400",
+                        "on-primary-container": "#00285d",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-surface": "#e5e1e4",
+                        "surface-tint": "#adc6ff",
+                        "surface-container-highest": "#353437",
+                        "secondary-fixed": "#e2e2e2",
+                        "secondary-container": "#454747"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "gutter": "20px",
+                        "md": "16px",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "mono-data": ["ui-monospace"],
+                        "h1": ["Inter"],
+                        "display": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "mono-data": ["13px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "h1": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "h2": ["20px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #131315; color: #e5e1e4; font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-[240px] bg-surface border-r border-outline-variant flex flex-col justify-between py-xl px-0 z-50">
+<div>
+<div class="px-md mb-xl">
+<h1 class="font-h2 text-h2 text-on-surface tracking-tight">Logistics Pro</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Portal</p>
+</div>
+<ul class="flex flex-col gap-sm px-sm">
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant font-body-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 rounded" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;">dashboard</span> Painel</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant font-body-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 rounded" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;">support_agent</span> Central de Ajuda</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-primary font-bold border-l-2 border-primary bg-secondary-container/10 rounded-r active:scale-[0.98] transition-transform" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;">local_shipping</span> Transporte</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant font-body-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 rounded" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;">monitoring</span> Monitoramento da Frota</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant font-body-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 rounded" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;">confirmation_number</span> Meus Chamados</a>
+</li>
+</ul>
+</div>
+<div class="px-md">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant font-body-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 rounded border-t border-outline-variant pt-md mt-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;">account_circle</span>
+                k.silva
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[240px] flex flex-col h-screen relative overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface-container-low border-b border-outline-variant flex justify-between items-center px-lg py-md w-full shrink-0 z-40 relative">
+<div>
+<h2 class="font-h1 text-h1 text-on-surface">Gestão de Operações</h2>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface border border-outline-variant rounded-full py-xs pl-xl pr-md text-body-sm focus:outline-none focus:border-primary text-on-surface w-[200px] transition-all" placeholder="Pesquisar..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer p-xs rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer p-xs rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;">settings</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer p-xs rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;">help_outline</span>
+</button>
+<img alt="k.silva profile" class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuui2iI5_jMKNn3_aXpHHibcWHqJ3-BNDlGKtkb3wk-CYcFA71NjMj4l5CJLBcELT5gykrwVvStXHN_Mk1qGf-Tb-4-ZMeB6yYlo-x4MB1uqRM6OeeM1qgvN6I8GzL4918jj54ED9JPfv1BOWDQ7_k7InjYxKk6wonZdAR3fo5nFnRFtd2JPkkh_83h8TCTPIOAEDhVlf6Nih_oz_VIRccSPSZhT57LdRab-iC12CsSMdHrGvZ_ZJdzx_NJJX7urEvQspwUhRlb3tk"/>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="flex-1 overflow-y-auto p-margin relative">
+<!-- Hero Banner -->
+<div class="w-full h-[180px] rounded-xl overflow-hidden mb-margin relative border border-outline-variant bg-surface-container-high">
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent flex items-end p-lg">
+<div>
+<span class="inline-block px-sm py-xs bg-primary-container text-on-primary-container font-label-md rounded mb-sm">AÇÃO NECESSÁRIA</span>
+<h2 class="font-display text-display text-on-surface">Saída de Veículo</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Complete a inspeção pré-viagem para iniciar o serviço de transporte.</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Form Area -->
+<div class="col-span-1 lg:col-span-8 space-y-md">
+<!-- Vehicle Info Card -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-md">
+<div class="border-b border-outline-variant pb-sm mb-md flex items-center justify-between">
+<h3 class="font-h2 text-h2 text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-primary">local_shipping</span> Atribuição de Veículo</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Selecionar Veículo</label>
+<select class="w-full bg-surface border border-outline-variant rounded px-sm py-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option value="">Escolha um veículo...</option>
+<option value="v1">Volvo FH16 - Heavy Duty</option>
+<option value="v2">Scania R500 - Regional</option>
+<option value="v3">Mercedes Actros - Long Haul</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Selecionar Veículo</label>
+<input class="w-full bg-surface-variant border border-outline-variant rounded px-sm py-sm text-body-sm text-on-surface-variant cursor-not-allowed" readonly="" type="text" value="XYZ-9876"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Selecionar Veículo</label>
+<input class="w-full bg-surface border border-outline-variant rounded px-sm py-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="e.g., 145000" type="number"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Selecionar Veículo</label>
+<input class="w-full bg-surface border border-outline-variant rounded px-sm py-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="datetime-local"/>
+</div>
+</div>
+</div>
+<!-- Inspection Card -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-md">
+<div class="border-b border-outline-variant pb-sm mb-md flex items-center justify-between">
+<h3 class="font-h2 text-h2 text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-primary">fact_check</span> Relatório de Condição</h3>
+</div>
+<div class="space-y-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Condição Geral</label>
+<select class="w-full bg-surface border border-outline-variant rounded px-sm py-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option value="optimal">Ideal - Sem Problemas</option>
+<option value="minor">Desgaste Menor - Seguro para Dirigir</option>
+<option value="review">Necessita Revisão - Requer Manutenção</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Condição Geral</label>
+<div class="flex items-center gap-sm mt-sm">
+<div class="flex-1 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4 rounded-full"></div>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant w-[40px] text-right">75%</span>
+</div>
+<input class="w-full mt-2 accent-primary" max="100" min="0" type="range" value="75"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Condição Geral</label>
+<textarea class="w-full bg-surface border border-outline-variant rounded px-sm py-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-none" placeholder="Anote quaisquer arranhões, condições dos pneus ou problemas na cabine..." rows="3"></textarea>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Condição Geral</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-lg text-center hover:bg-surface-variant transition-colors cursor-pointer bg-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px] mb-sm">add_a_photo</span>
+<p class="font-body-sm text-body-sm text-on-surface">Clique para capturar ou arraste as imagens aqui</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Máximo 4 fotos (JPG/PNG)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Context Area -->
+<div class="col-span-1 lg:col-span-4 space-y-md">
+<!-- Route Summary Card -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-md">
+<div class="border-b border-outline-variant pb-sm mb-md">
+<h3 class="font-h2 text-h2 text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-primary">route</span> Manifesto de Rota</h3>
+</div>
+<div class="relative pl-[20px] pb-md">
+<div class="absolute left-[7px] top-[14px] bottom-0 w-[2px] bg-outline-variant"></div>
+<div class="relative mb-md">
+<div class="absolute left-[-20px] top-[4px] w-[16px] h-[16px] rounded-full bg-surface border-2 border-primary z-10"></div>
+<h4 class="font-body-lg text-body-lg text-on-surface">Depot Alpha</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Doca de Carregamento 4</p>
+</div>
+<div class="relative mb-md">
+<div class="absolute left-[-20px] top-[4px] w-[16px] h-[16px] rounded-full bg-surface border-2 border-outline-variant z-10"></div>
+<h4 class="font-body-lg text-body-lg text-on-surface">Centro de Distribuição B</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Entrega: Paletes 10-45</p>
+</div>
+<div class="relative">
+<div class="absolute left-[-20px] top-[4px] w-[16px] h-[16px] rounded-full bg-primary z-10"></div>
+<h4 class="font-body-lg text-body-lg text-on-surface">Terminal Portuário Sul</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Destino Final</p>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-md flex flex-col gap-md sticky top-md">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary mt-xs">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ao iniciar a saída, você confirma que a condição do veículo corresponde ao relatório e concorda com os procedimentos operacionais padrão.</p>
+</div>
+<button class="w-full bg-primary text-on-primary font-body-lg font-bold py-sm rounded-lg hover:bg-primary-fixed transition-colors flex justify-center items-center gap-sm shadow-[0_4px_14px_rgba(77,142,255,0.2)]"><span class="material-symbols-outlined">play_arrow</span> Iniciar Serviço</button>
+<button class="w-full bg-transparent border border-outline-variant text-on-surface font-body-sm py-sm rounded-lg hover:bg-surface-variant transition-colors">Salvar como Rascunho</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

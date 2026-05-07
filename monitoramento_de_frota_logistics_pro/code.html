@@ -1,0 +1,385 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Fleet Monitoring - Operations Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#353437",
+                        "inverse-surface": "#e5e1e4",
+                        "tertiary-container": "#df7412",
+                        "background": "#131315",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "surface-container-low": "#1c1b1d",
+                        "on-error": "#690005",
+                        "surface-dim": "#131315",
+                        "primary": "#adc6ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#313032",
+                        "surface": "#131315",
+                        "primary-container": "#4d8eff",
+                        "on-secondary": "#2f3131",
+                        "primary-fixed": "#d8e2ff",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#c2c6d6",
+                        "outline-variant": "#424754",
+                        "on-primary": "#002e6a",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-container": "#201f22",
+                        "on-primary-fixed": "#001a42",
+                        "outline": "#8c909f",
+                        "inverse-primary": "#005ac2",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-tertiary-fixed": "#311400",
+                        "on-background": "#e5e1e4",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-surface": "#e5e1e4",
+                        "surface-container-high": "#2a2a2c",
+                        "surface-variant": "#353437",
+                        "surface-bright": "#39393b",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-tertiary-container": "#461f00",
+                        "on-tertiary": "#502400",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "secondary-container": "#454747",
+                        "on-primary-container": "#00285d",
+                        "on-secondary-container": "#b4b5b5",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "error-container": "#93000a",
+                        "tertiary": "#ffb786",
+                        "secondary": "#c6c6c7",
+                        "surface-tint": "#adc6ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin": "24px",
+                        "base": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "20px",
+                        "sm": "8px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "mono-data": ["ui-monospace"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "mono-data": ["13px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h2": ["20px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "h1": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for data tables */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1c1b1d; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #424754; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c909f; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-[240px] bg-surface border-r border-outline-variant flex flex-col justify-between py-xl px-0 z-50">
+<div class="px-md flex flex-col gap-lg">
+<div class="px-sm">
+<span class="font-h2 text-h2 text-on-surface tracking-tight block">Logistics Pro</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase mt-xs block">Enterprise Portal</span>
+</div>
+<ul class="flex flex-col gap-xs">
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm rounded-r-full text-on-surface-variant font-body-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm rounded-r-full text-on-surface-variant font-body-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="support_agent">support_agent</span>
+<span class="">Helpdesk</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm rounded-r-full text-on-surface-variant font-body-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="local_shipping">local_shipping</span>
+<span class="">Transportation</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm text-primary font-bold border-l-2 border-primary bg-secondary-container/10 hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="monitoring" data-weight="fill">monitoring</span>
+<span class="">Fleet Monitoring</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm rounded-r-full text-on-surface-variant font-body-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="confirmation_number">confirmation_number</span>
+<span class="">My Tickets</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="px-md mt-auto">
+<a class="flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant font-body-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200" href="#">
+<img alt="Logistics Pro Logo" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A small circular profile picture avatar of a professional in a corporate setting. The image should be well-lit, sharp, and convey a serious, competent demeanor appropriate for an enterprise logistics portal. The color palette should align with the dark mode zinc-950 aesthetic, with subtle cool-toned highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6T-qT4m0L8N3ZAFfNlaOSk_8v8OXN6-W1yNCNgyEm3SV5aVnPjI53zBAIqBR0tCusYqwoOSdu5DCFwYHI1gJ84LNeQhlnM3XgYvOgldlMOw7g1LLs1DO7xnzRzKOgy0JtXYQXpVe4ycR8OVJvTJylg1iBgfNPfFwvKrKq_OO5xUMR7gOyNBo0F3GFC4dqUwzrJhIbmx6FqtO4JSpVj2qg0df5h-7JOSFyNJeQQVDRw8K_BOsOr4SRM9FeED_wcY4p-LWKo0y-OWLY">
+<span class="">k.silva</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-[240px] flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface-container-low border-b border-outline-variant flex justify-between items-center px-lg py-md w-full sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<h1 class="font-h1 text-h1 text-on-surface">Operations Management</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="bg-surface-container-highest border border-outline-variant text-on-surface font-body-sm rounded-lg pl-xl pr-md py-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder-on-surface-variant w-64" placeholder="Search..." type="text">
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant">
+<button class="p-xs hover:text-on-surface transition-colors cursor-pointer rounded-full hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[24px]" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs hover:text-on-surface transition-colors cursor-pointer rounded-full hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[24px]" data-icon="settings">settings</span>
+</button>
+<button class="p-xs hover:text-on-surface transition-colors cursor-pointer rounded-full hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[24px]" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-margin bg-surface-dim overflow-x-hidden">
+<div class="max-w-[1600px] mx-auto w-full flex flex-col gap-margin">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-sm">
+<div>
+<h2 class="font-display text-display text-on-surface">Monitoramento de Frota</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Real-time status of all registered logistical assets.</p>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-md py-sm rounded-lg hover:bg-primary-fixed transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        NOVO VEÍCULO
+                    </button>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-md flex flex-col gap-sm relative overflow-hidden">
+<div class="absolute right-0 top-0 w-24 h-24 bg-primary/5 rounded-bl-[100px] pointer-events-none"></div>
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">No Pátio</span>
+<span class="material-symbols-outlined text-outline-variant" data-icon="local_parking">local_parking</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<span class="font-display text-display text-on-surface">12</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant border border-outline-variant rounded px-xs py-[2px] bg-surface-container">Unidades</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full mt-auto overflow-hidden">
+<div class="h-full bg-primary w-[60%]"></div>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-md flex flex-col gap-sm relative overflow-hidden">
+<div class="absolute right-0 top-0 w-24 h-24 bg-primary-container/10 rounded-bl-[100px] pointer-events-none"></div>
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Em Rota</span>
+<span class="material-symbols-outlined text-primary" data-icon="route">route</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<span class="font-display text-display text-on-surface">8</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant border border-outline-variant rounded px-xs py-[2px] bg-surface-container">Ativos</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full mt-auto overflow-hidden">
+<div class="h-full bg-primary-container w-[40%]"></div>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-md flex flex-col gap-sm relative overflow-hidden">
+<div class="absolute right-0 top-0 w-24 h-24 bg-tertiary-container/10 rounded-bl-[100px] pointer-events-none"></div>
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Em Manutenção</span>
+<span class="material-symbols-outlined text-tertiary-container" data-icon="build">build</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<span class="font-display text-display text-on-surface">3</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant border border-outline-variant rounded px-xs py-[2px] bg-surface-container">Inativos</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full mt-auto overflow-hidden">
+<div class="h-full bg-tertiary-container w-[15%]"></div>
+</div>
+</div>
+</div>
+<!-- Data Table Section -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+<div class="px-md py-sm border-b border-outline-variant flex justify-between items-center bg-surface-container">
+<h3 class="font-h2 text-h2 text-on-surface">Frota Ativa</h3>
+<div class="flex gap-sm">
+<button class="border border-outline-variant text-on-surface font-label-md text-label-md px-sm py-xs rounded hover:bg-surface-container-highest transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                                FILTER
+                            </button>
+<button class="border border-outline-variant text-on-surface font-label-md text-label-md px-sm py-xs rounded hover:bg-surface-container-highest transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                                EXPORT
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface border-b border-outline-variant">
+<th class="py-sm px-md font-label-md text-label-md text-on-surface-variant uppercase w-[30%]">Veículo</th>
+<th class="py-sm px-md font-label-md text-label-md text-on-surface-variant uppercase w-[20%]">Status</th>
+<th class="py-sm px-md font-label-md text-label-md text-on-surface-variant uppercase w-[25%]">Previsão de Chegada (ETA)</th>
+<th class="py-sm px-md font-label-md text-label-md text-on-surface-variant uppercase w-[25%] text-right">Responsável</th>
+</tr>
+</thead>
+<tbody class="font-mono-data text-mono-data text-on-surface">
+<!-- Row 1 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest transition-colors group">
+<td class="py-md px-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Volvo FH 540</span>
+<span class="text-on-surface-variant">ABC-1234</span>
+</div>
+</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded bg-surface border border-outline text-on-surface font-body-sm">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                            No Pátio
+                                        </span>
+</td>
+<td class="py-md px-md text-on-surface-variant">--</td>
+<td class="py-md px-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<span class="font-body-sm text-body-sm text-on-surface">Carlos M.</span>
+<img alt="Carlos M." class="w-6 h-6 rounded-full border border-outline-variant" data-alt="A small circular profile picture avatar of a male logistics worker. The image should be sharp, professional, and suit a dark mode enterprise dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpZPVQIOnMBshP52NyuE1dG1wbGEJydN5Yff-V5-SxgMBfnn1RgaC4KgUdzgvt8-KgcK2C1bWM5ASWyA2Udz5LrXMVuODLxeMHcCaiP-yp2JBS7ylALhBrheQb2ayK3FReB4EmNvhxx_S-XFslSzAfn8e4YlXoLH7YWkYx8WUP8urMben4cTDY-wJXI_NEar4lLHuDlzzYuKW_Hm089wYjOqvaOUrq-4rOIE0Q6vs8Rm5y3H6p0v10Kcau8ZuwpnmL3D2QKRq9NXjE">
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest transition-colors group">
+<td class="py-md px-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Scania R450</span>
+<span class="text-on-surface-variant">XYZ-9876</span>
+</div>
+</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded bg-primary-container/10 border border-primary-container/30 text-primary-fixed-dim font-body-sm">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+                                            Em Rota
+                                        </span>
+</td>
+<td class="py-md px-md">14:30 - Hoje</td>
+<td class="py-md px-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<span class="font-body-sm text-body-sm text-on-surface">João S.</span>
+<img alt="João S." class="w-6 h-6 rounded-full border border-outline-variant" data-alt="A small circular profile picture avatar of a male logistics worker. The image should be sharp, professional, and suit a dark mode enterprise dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-sBHvB5xA3OJAlCtxGh77jNpoJxW2O2vK83Bw_l6Uj6lN1do-1m1088-vXdu3w5_u9nIKnlKtfKNU5qwqthZSU1e6Q_lyneoQayV1-hbigak3FSHTTu4Iw2bkWbubvQdZCENViJNVAv0NSCq7K5S6y3Zuj7gsW6Qt0KLmr17aT9jbQMCWf4lIa8L517UGVWvaf5tbnMfqllKiUbdAVhRZzpNUyso73A2480utTpGgHW89TWucnRVk9sInD1Dwc3CgptRXAhc58h3C">
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest transition-colors group">
+<td class="py-md px-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Mercedes Actros</span>
+<span class="text-on-surface-variant">DEF-5678</span>
+</div>
+</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded bg-tertiary-container/10 border border-tertiary-container/30 text-tertiary font-body-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                            Em Manutenção
+                                        </span>
+</td>
+<td class="py-md px-md text-on-surface-variant">--</td>
+<td class="py-md px-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<span class="font-body-sm text-body-sm text-on-surface">Oficina Central</span>
+<div class="w-6 h-6 rounded-full border border-outline-variant bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant" data-icon="build">build</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b border-outline-variant hover:bg-surface-container-highest transition-colors group">
+<td class="py-md px-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Iveco Stralis</span>
+<span class="text-on-surface-variant">GHI-9012</span>
+</div>
+</td>
+<td class="py-md px-md">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded bg-primary-container/10 border border-primary-container/30 text-primary-fixed-dim font-body-sm">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+                                            Em Rota
+                                        </span>
+</td>
+<td class="py-md px-md text-error">Atrasad (1h 15m)</td>
+<td class="py-md px-md text-right">
+<div class="flex items-center justify-end gap-sm">
+<span class="font-body-sm text-body-sm text-on-surface">Ana P.</span>
+<img alt="Ana P." class="w-6 h-6 rounded-full border border-outline-variant" data-alt="A small circular profile picture avatar of a female logistics worker. The image should be sharp, professional, and suit a dark mode enterprise dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJTf20e-GgWUjoTsOZcEV9lLr70tbzUweHs9SIBf25YGOk9kJc6M7K9yGhuNQB_gdN7xaRHfcVWIo2qltkitanibnch6VMKlnIgNGD0xa0XhaLY_D0D_GINRb5NR2uQhFKbgxyZ-o1a3Tt-VHh4cxk5nr7JiGjZR4QKrTh0lISeh8xDXAlw52nwhpNMScd6xwzmHJaBOw0qK3AqKwe0awQuNK-jOftIx10Nfvj6f_qtUFhNSp1gNAjTibG0IMyqSCR6o3M70eqp9GD">
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>
